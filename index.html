@@ -178,3 +178,18 @@
             <p data-ar="توفر منصة HajiCare بنية تقنية حديثة تساعد المؤسسات وفرق العمل على تنظيم العمليات، أتمتة التواصل الفوري، ورفع كفاءة الأداء التشغيلي بكل موثوقية وأمان." data-en="HajiCare delivers modern cloud infrastructure that helps organizations streamline workflows, automate instant communications, and scale operations with reliability and security.">توفر منصة HajiCare بنية تقنية حديثة تساعد المؤسسات وفرق العمل على تنظيم العمليات، أتمتة التواصل الفوري، ورفع كفاءة الأداء التشغيلي بكل موثوقية وأمان.</p>
             <div class="hero-actions">
                 <a href="mailto:info@hajicare.io?subject=Demo%20Request%20-%20HajiCare" class="btn btn-primary" data-ar="اطلب عرضاً تجريبياً" data-en="Request a Demo">اطلب عرضاً تجريبياً</a>
+<script>
+        let currentLang = 'ar';
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            html.setAttribute('lang', currentLang);
+            html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+    </script>
+</body>
+</html>
